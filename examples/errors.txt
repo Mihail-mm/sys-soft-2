@@ -1,0 +1,11 @@
+method bad(x, x)
+var x;
+begin
+    break;
+    (1 + 2) := 3;
+    print(x[]);
+end;
+
+method bad()
+begin
+end;

@@ -1,0 +1,6 @@
+method report(total: int)
+begin
+    print("GCD sum");
+    print(total);
+    print(gcd(total, 0xFF));
+end;

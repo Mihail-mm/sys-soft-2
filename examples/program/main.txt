@@ -1,0 +1,17 @@
+method print(value);
+method main()
+var
+    items: array[] of int;
+    i, total: int;
+begin
+    items := readNumbers();
+    i := total := 0;
+    while i < len(items) && items[i] >= 0 do begin
+        if items[i] == 0 then break;
+        total := total + gcd(items[i], 12);
+        i := i + 1;
+    end;
+    if even(total) then print("even");
+    else print("odd");
+    report(total);
+end;

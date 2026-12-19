@@ -1,0 +1,12 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  rankdir=LR;
+  label="Call graph";
+  "main" [label="main\nexamples/example.txt:1"];
+  "print" [style=dashed, shape=box];
+  "main" -> "print" [label="2", tooltip="14:5, 9:13"];
+  "skip" [style=dashed, shape=box];
+  "main" -> "skip" [label="1", tooltip="8:16"];
+}

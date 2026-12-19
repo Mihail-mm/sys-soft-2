@@ -1,0 +1,15 @@
+method main()
+var i, j: int;
+begin
+    i := 0;
+    repeat begin
+        j := 3;
+        repeat begin
+            if skip(i, j) then break;
+            print(i, j);
+            j := j - 1;
+        end; while j > 0;
+        i := i + 1;
+    end; until i >= 5;
+    print("done");
+end;

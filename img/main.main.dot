@@ -1,0 +1,31 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method main()\nvar items: array[] of int, i: int, total: int\nexamples/program/main.txt:2:1";
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  b1 [label="#1\lL7:11  ASSIGN(IDENT(items), CALL(IDENT(readNumbers)))\lL8:7  ASSIGN(IDENT(i), ASSIGN(IDENT(total), LITERAL_INT(0)))\l"];
+  b1 -> b2;
+  b2 [fillcolor="#fff0c9", label="#2\lL9:13  IF CMP_LT(GET(IDENT(i)), CALL(IDENT(len), GET(IDENT(items))))\l"];
+  b2 -> b3 [label="true", color="#13815c"];
+  b2 -> b4 [label="false", color="#c64b37"];
+  b3 [fillcolor="#fff0c9", label="#3\lL9:38  IF CMP_GE(GET(INDEX(GET(IDENT(items)), GET(IDENT(i)))), LITERAL_INT(0))\l"];
+  b3 -> b5 [label="true", color="#13815c"];
+  b3 -> b4 [label="false", color="#c64b37"];
+  b4 [fillcolor="#fff0c9", label="#4\lL14:8  IF CALL(IDENT(even), GET(IDENT(total)))\l"];
+  b4 -> b6 [label="true", color="#13815c"];
+  b4 -> b7 [label="false", color="#c64b37"];
+  b5 [fillcolor="#fff0c9", label="#5\lL10:21  IF CMP_EQ(GET(INDEX(GET(IDENT(items)), GET(IDENT(i)))), LITERAL_INT(0))\l"];
+  b5 -> b4 [label="true", color="#13815c"];
+  b5 -> b8 [label="false", color="#c64b37"];
+  b6 [label="#6\lL14:25  CALL(IDENT(print), LITERAL_STRING(\"even\"))\l"];
+  b6 -> b9;
+  b7 [label="#7\lL15:10  CALL(IDENT(print), LITERAL_STRING(\"odd\"))\l"];
+  b7 -> b9;
+  b8 [label="#8\lL11:15  ASSIGN(IDENT(total), ADD(GET(IDENT(total)), CALL(IDENT(gcd), GET(INDEX(GET(IDENT(items)), GET(IDENT(i)))), LITERAL_INT(12))))\lL12:11  ASSIGN(IDENT(i), ADD(GET(IDENT(i)), LITERAL_INT(1)))\l"];
+  b8 -> b2;
+  b9 [label="#9\lL16:5  CALL(IDENT(report), GET(IDENT(total)))\l"];
+  b9 -> b10;
+  b10 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

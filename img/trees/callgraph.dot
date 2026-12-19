@@ -1,0 +1,10 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  rankdir=LR;
+  label="Call graph";
+  "even" [label="even\nexamples/program/math.txt:7"];
+  "gcd" [label="gcd\nexamples/program/math.txt:1"];
+  "gcd" -> "gcd" [label="1", tooltip="4:17"];
+}

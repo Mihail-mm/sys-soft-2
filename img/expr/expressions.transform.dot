@@ -1,0 +1,19 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method transform(grid: array[,] of Pixel, handlers, i: uint): bool\nvar active: bool, flags: array[] of array[] of byte, mask: ulong, ch: char, text: string, offset: long\nexamples/expressions.txt:1:1";
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  b1 [fillcolor="#fff0c9", label="#1\lL10:10  ASSIGN(IDENT(text), LITERAL_STRING(\"row\"))\lL11:8  ASSIGN(IDENT(ch), LITERAL_CHAR('A'))\lL12:12  ASSIGN(IDENT(offset), ADD(NEG(GET(IDENT(i))), MOD(DIV(MUL(POS(LITERAL_INT(2)), SUB(GET(IDENT(i)), LITERAL_INT(1))), LITERAL_INT(3)), LITERAL_INT(4))))\lL13:10  ASSIGN(IDENT(mask), BIT_OR(BIT_AND(BIT_NOT(LITERAL_HEX(0xAF)), LITERAL_BITS(0b11)), SHR(SHL(BIT_XOR(GET(IDENT(i)), LITERAL_INT(1)), LITERAL_INT(2)), LITERAL_INT(1))))\lL14:17  ASSIGN(INDEX(GET(INDEX(GET(IDENT(flags)), GET(IDENT(i)))), LITERAL_INT(0)), CALL(GET(INDEX(GET(IDENT(handlers)), GET(IDENT(i)))), GET(INDEX(GET(IDENT(grid)), GET(IDENT(i)), ADD(GET(IDENT(i)), LITERAL_INT(1)))), CALL(CALL(IDENT(factory)), GET(IDENT(ch)))))\lL15:12  ASSIGN(IDENT(active), LOG_OR(LOG_AND(LOG_NOT(LITERAL_BOOL(false)), CMP_LE(GET(IDENT(offset)), LITERAL_INT(0))), CMP_NE(GET(IDENT(mask)), LITERAL_INT(0))))\lL16:8  IF GET(IDENT(active))\l"];
+  b1 -> b2 [label="true", color="#13815c"];
+  b1 -> b3 [label="false", color="#c64b37"];
+  b2 [label="#2\lL16:44  ASSIGN(IDENT(transform), LITERAL_BOOL(true))\l"];
+  b2 -> b5;
+  b3 [fillcolor="#fff0c9", label="#3\lL16:18  IF CALL(IDENT(test), GET(IDENT(text)))\l"];
+  b3 -> b2 [label="true", color="#13815c"];
+  b3 -> b4 [label="false", color="#c64b37"];
+  b4 [label="#4\lL17:20  ASSIGN(IDENT(transform), LITERAL_BOOL(false))\l"];
+  b4 -> b5;
+  b5 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

@@ -1,0 +1,16 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method gcd(a: int, b: int): int\nexamples/program/math.txt:1:1";
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  b1 [fillcolor="#fff0c9", label="#1\lL3:10  IF CMP_EQ(GET(IDENT(b)), LITERAL_INT(0))\l"];
+  b1 -> b2 [label="true", color="#13815c"];
+  b1 -> b3 [label="false", color="#c64b37"];
+  b2 [label="#2\lL3:24  ASSIGN(IDENT(gcd), GET(IDENT(a)))\l"];
+  b2 -> b4;
+  b3 [label="#3\lL4:14  ASSIGN(IDENT(gcd), CALL(IDENT(gcd), GET(IDENT(b)), MOD(GET(IDENT(a)), GET(IDENT(b)))))\l"];
+  b3 -> b4;
+  b4 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

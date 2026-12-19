@@ -1,0 +1,11 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method report(total: int)\nexamples/program/util.txt:1:1";
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  b1 [label="#1\lL3:5  CALL(IDENT(print), LITERAL_STRING(\"GCD sum\"))\lL4:5  CALL(IDENT(print), GET(IDENT(total)))\lL5:5  CALL(IDENT(print), CALL(IDENT(gcd), GET(IDENT(total)), LITERAL_HEX(0xFF)))\l"];
+  b1 -> b2;
+  b2 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

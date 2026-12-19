@@ -1,0 +1,14 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  rankdir=LR;
+  label="Call graph";
+  "transform" [label="transform\nexamples/expressions.txt:1"];
+  "test" [style=dashed, shape=box];
+  "transform" -> "test" [label="1", tooltip="16:18"];
+  "<indirect>" [style=dashed, shape=diamond];
+  "transform" -> "<indirect>" [label="2", tooltip="14:20, 14:48"];
+  "factory" [style=dashed, shape=box];
+  "transform" -> "factory" [label="1", tooltip="14:48"];
+}

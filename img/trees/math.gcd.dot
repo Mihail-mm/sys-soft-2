@@ -1,0 +1,67 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method gcd(a: int, b: int): int\nexamples/program/math.txt:1:1";
+  graph [ordering=out];
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  subgraph cluster_1 {
+    color="#93aac0";
+    label="Block 1";
+    b1 [label="#1", fillcolor="#dcf5ea"];
+    b1 -> op0 [style=dashed, label="IF L3:10"];
+    op0 [label="CMP_EQ"];
+    op0 -> op1 [label="1"];
+    op1 [label="GET"];
+    op1 -> op2 [label="1"];
+    op2 [label="IDENT(b)"];
+    op0 -> op3 [label="2"];
+    op3 [label="LITERAL_INT(0)"];
+  }
+  b1 -> b2 [label="true", color="#13815c"];
+  b1 -> b3 [label="false", color="#c64b37"];
+  subgraph cluster_2 {
+    color="#93aac0";
+    label="Block 2";
+    b2 [label="#2", fillcolor="#dcf5ea"];
+    b2 -> op4 [style=dashed, label="1. L3:24"];
+    op4 [label="ASSIGN"];
+    op4 -> op5 [label="1"];
+    op5 [label="IDENT(gcd)"];
+    op4 -> op6 [label="2"];
+    op6 [label="GET"];
+    op6 -> op7 [label="1"];
+    op7 [label="IDENT(a)"];
+  }
+  b2 -> b4;
+  subgraph cluster_3 {
+    color="#93aac0";
+    label="Block 3";
+    b3 [label="#3", fillcolor="#dcf5ea"];
+    b3 -> op8 [style=dashed, label="1. L4:14"];
+    op8 [label="ASSIGN"];
+    op8 -> op9 [label="1"];
+    op9 [label="IDENT(gcd)"];
+    op8 -> op10 [label="2"];
+    op10 [label="CALL"];
+    op10 -> op11 [label="1"];
+    op11 [label="IDENT(gcd)"];
+    op10 -> op12 [label="2"];
+    op12 [label="GET"];
+    op12 -> op13 [label="1"];
+    op13 [label="IDENT(b)"];
+    op10 -> op14 [label="3"];
+    op14 [label="MOD"];
+    op14 -> op15 [label="1"];
+    op15 [label="GET"];
+    op15 -> op16 [label="1"];
+    op16 [label="IDENT(a)"];
+    op14 -> op17 [label="2"];
+    op17 [label="GET"];
+    op17 -> op18 [label="1"];
+    op18 [label="IDENT(b)"];
+  }
+  b3 -> b4;
+  b4 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

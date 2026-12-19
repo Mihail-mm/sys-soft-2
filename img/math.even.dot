@@ -1,0 +1,11 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method even(x: int): bool\nexamples/program/math.txt:7:1";
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  b1 [label="#1\lL9:10  ASSIGN(IDENT(even), CMP_EQ(BIT_AND(GET(IDENT(x)), LITERAL_BITS(0b1)), LITERAL_INT(0)))\l"];
+  b1 -> b2;
+  b2 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

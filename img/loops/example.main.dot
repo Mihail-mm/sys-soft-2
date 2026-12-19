@@ -1,0 +1,24 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method main()\nvar i: int, j: int\nexamples/example.txt:1:1";
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  b1 [label="#1\lL4:7  ASSIGN(IDENT(i), LITERAL_INT(0))\l"];
+  b1 -> b2;
+  b2 [label="#2\lL6:11  ASSIGN(IDENT(j), LITERAL_INT(3))\l"];
+  b2 -> b3;
+  b3 [fillcolor="#fff0c9", label="#3\lL8:16  IF CALL(IDENT(skip), GET(IDENT(i)), GET(IDENT(j)))\l"];
+  b3 -> b4 [label="true", color="#13815c"];
+  b3 -> b5 [label="false", color="#c64b37"];
+  b4 [fillcolor="#fff0c9", label="#4\lL12:11  ASSIGN(IDENT(i), ADD(GET(IDENT(i)), LITERAL_INT(1)))\lL13:18  IF CMP_GE(GET(IDENT(i)), LITERAL_INT(5))\l"];
+  b4 -> b6 [label="true", color="#13815c"];
+  b4 -> b2 [label="false", color="#c64b37"];
+  b5 [fillcolor="#fff0c9", label="#5\lL9:13  CALL(IDENT(print), GET(IDENT(i)), GET(IDENT(j)))\lL10:15  ASSIGN(IDENT(j), SUB(GET(IDENT(j)), LITERAL_INT(1)))\lL11:22  IF CMP_GT(GET(IDENT(j)), LITERAL_INT(0))\l"];
+  b5 -> b3 [label="true", color="#13815c"];
+  b5 -> b4 [label="false", color="#c64b37"];
+  b6 [label="#6\lL14:5  CALL(IDENT(print), LITERAL_STRING(\"done\"))\l"];
+  b6 -> b7;
+  b7 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

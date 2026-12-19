@@ -1,0 +1,23 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  rankdir=LR;
+  label="Call graph";
+  "report" [label="report\nexamples/program/util.txt:1"];
+  "even" [label="even\nexamples/program/math.txt:7"];
+  "gcd" [label="gcd\nexamples/program/math.txt:1"];
+  "main" [label="main\nexamples/program/main.txt:2"];
+  "print" [label="print\nexamples/program/main.txt:1", style=dashed];
+  "main" -> "report" [label="1", tooltip="16:5"];
+  "main" -> "gcd" [label="1", tooltip="11:26"];
+  "main" -> "print" [label="2", tooltip="15:10, 14:25"];
+  "main" -> "even" [label="1", tooltip="14:8"];
+  "len" [style=dashed, shape=box];
+  "main" -> "len" [label="1", tooltip="9:15"];
+  "readNumbers" [style=dashed, shape=box];
+  "main" -> "readNumbers" [label="1", tooltip="7:14"];
+  "gcd" -> "gcd" [label="1", tooltip="4:17"];
+  "report" -> "gcd" [label="1", tooltip="5:11"];
+  "report" -> "print" [label="3", tooltip="5:5, 4:5, 3:5"];
+}

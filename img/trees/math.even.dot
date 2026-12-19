@@ -1,0 +1,32 @@
+digraph G {
+  graph [labelloc=t, fontname="Arial", pad=0.25, nodesep=0.4];
+  node [shape=box, style="filled,rounded", fillcolor="#eff5ff", color="#567392", fontname="Consolas", fontsize=11, margin=0.14];
+  edge [fontname="Arial", fontsize=10, color="#526985"];
+  label="method even(x: int): bool\nexamples/program/math.txt:7:1";
+  graph [ordering=out];
+  b0 [shape=oval, fillcolor="#dcf5ea", label="entry"];
+  b0 -> b1;
+  subgraph cluster_1 {
+    color="#93aac0";
+    label="Block 1";
+    b1 [label="#1", fillcolor="#dcf5ea"];
+    b1 -> op0 [style=dashed, label="1. L9:10"];
+    op0 [label="ASSIGN"];
+    op0 -> op1 [label="1"];
+    op1 [label="IDENT(even)"];
+    op0 -> op2 [label="2"];
+    op2 [label="CMP_EQ"];
+    op2 -> op3 [label="1"];
+    op3 [label="BIT_AND"];
+    op3 -> op4 [label="1"];
+    op4 [label="GET"];
+    op4 -> op5 [label="1"];
+    op5 [label="IDENT(x)"];
+    op3 -> op6 [label="2"];
+    op6 [label="LITERAL_BITS(0b1)"];
+    op2 -> op7 [label="2"];
+    op7 [label="LITERAL_INT(0)"];
+  }
+  b1 -> b2;
+  b2 [shape=oval, fillcolor="#dcf5ea", label="exit"];
+}

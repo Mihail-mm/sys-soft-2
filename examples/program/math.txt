@@ -1,0 +1,10 @@
+method gcd(a: int, b: int): int
+begin
+    if b == 0 then gcd := a;
+    else gcd := gcd(b, a % b);
+end;
+
+method even(x: int): bool
+begin
+    even := (x & 0b1) == 0;
+end;
