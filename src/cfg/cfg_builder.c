@@ -29,7 +29,6 @@ static void branch(Builder *b, BasicBlock *at, const Node *expr, BasicBlock *yes
     }
 }
 
-// A null continuation means every path has already jumped out of this statement.
 static BasicBlock *statement(Builder *b, BasicBlock *at, const Node *node, BasicBlock *leave) {
     Analysis *a = b->analysis;
     if (!at || a->out_of_memory) return NULL;

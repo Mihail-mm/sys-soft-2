@@ -65,6 +65,5 @@ typedef struct {
     bool failed, out_of_memory;
 } Analysis;
 
-// Source names and ASTs must remain alive until free_analysis.
 Analysis analyze(const SourceFile *files, size_t count);
 void free_analysis(Analysis *analysis);
